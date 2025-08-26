@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rakesh's Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg:#f5f7fa;
+      --card:#fff;
+      --text:#1f2937;
+      --accent:#6366f1;
+      --radius:12px;
+      --shadow:0 12px 32px rgba(0,0,0,0.08);
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+    }
+    *{box-sizing:border-box;}
+    body {
+      margin:0;
+      background: var(--bg);
+      color: var(--text);
+      min-height:100vh;
+    }
+    .container {
+      width:min(1100px,90%);
+      margin:0 auto;
+      padding:2rem 0;
+    }
+    .site-header {
+      background: #fff;
+      position: sticky;
+      top:0;
+      z-index:10;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      padding:0.5rem 0;
+      border-bottom:1px solid #e2e8f0;
+    }
+    .site-header .container {
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap:1rem;
+    }
+    .logo {margin:0; font-weight:700; font-size:1.25rem;}
+    .nav a {
+      margin-right:1rem;
+      text-decoration:none;
+      font-size:.9rem;
+      padding:.35rem .6rem;
+      border-radius:6px;
+      transition: background .2s;
+      color: inherit;
+    }
+    .nav a:hover {background: rgba(0,0,0,0.05);}
+    .nav button {
+      background:none;
+      border:none;
+      cursor:pointer;
+      font-size:1.1rem;
+    }
+
+    .hero {
+      background: var(--card);
+      padding:2rem;
+      border-radius:12px;
+      box-shadow: var(--shadow);
+      display:flex;
+      gap:1.5rem;
+      flex-wrap: wrap;
+      align-items:center;
+      margin:1rem 0;
+    }
+    .hero img {
+      border-radius:50%;
+      width:120px;
+      height:120px;
+      object-fit:cover;
+    }
+    .hero-text { flex:1; min-width:200px;}
+    .btn {
+      display:inline-block;
+      background: var(--accent);
+      color:#fff;
+      border:none;
+      padding:.6rem 1rem;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      text-decoration:none;
+      margin-top:0.5rem;
+    }
+
+    .section { padding:3rem 0; }
+    .about-grid {
+      display:flex;
+      flex-wrap:wrap;
+      gap:2rem;
+    }
+    .bio { flex:1 1 300px; min-width:250px; }
+    .education { flex:1 1 300px; min-width:250px; }
+    .education h3 { margin-top:0; }
+    .edu-item {
+      background: var(--card);
+      border:1px solid #d1d9e6;
+      border-radius:10px;
+      padding:0.75rem 1rem;
+      margin-bottom:1rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .edu-header {
+      display:flex;
+      justify-content: space-between;
+      flex-wrap:wrap;
+      gap:4px;
+      font-weight:600;
+    }
+    .institution { margin:0.25rem 0; font-weight:500; }
+    .details { margin:0; font-size:.9rem; }
+
+    .projects-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap:1.5rem;
+      margin-top:1rem;
+    }
+    .project-card {
+      background: var(--card);
+      padding:1rem 1.25rem;
+      border-radius:12px;
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:.5rem;
+      border:1px solid #e2e8f0;
+    }
+    .project-card h3 { margin:0; }
+    .project-card a {
+      margin-top:auto;
+      text-decoration:none;
+      font-weight:600;
+      font-size:.9rem;
+      color: var(--accent);
+    }
+
+    .skills-list {
+      list-style:none;
+      padding:0;
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+      margin:8px 0;
+    }
+    .skills-list li {
+      background:#e2e8f0;
+      padding:.5rem .75rem;
+      border-radius:999px;
+      font-size:.8rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap:1.5rem;
+      margin-top:1rem;
+    }
+    .contact-info {
+      background: var(--card);
+      padding:.75rem 1rem;
+      border-radius:10px;
+      box-shadow: var(--shadow);
+      border:1px solid #e2e8f0;
+      font-size:.85rem;
+    }
+    .contact-info p { margin:0 0 .5rem; }
+    .contact-info ul {
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .contact-info li {
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+    .contact-info a {
+      text-decoration:none;
+      color: inherit;
+      font-weight:600;
+      overflow-wrap: anywhere;
+    }
+    .icon-small {
+      width:14px;
+      height:14px;
+      flex-shrink:0;
+    }
+    .contact-form {
+      background: var(--card);
+      padding:.75rem 1rem;
+      border-radius:10px;
+      box-shadow: var(--shadow);
+      border:1px solid #e2e8f0;
+    }
+    .contact-form h3 { margin-top:0; }
+    .contact-form .form-group {
+      margin-bottom:1rem;
+      display:flex;
+      flex-direction:column;
+    }
+    .contact-form label {
+      font-size:.85rem;
+      margin-bottom:4px;
+    }
+    .contact-form input, .contact-form textarea {
+      padding:.75rem;
+      border:1px solid #cbd5e1;
+      border-radius:8px;
+      font-size:1rem;
+      resize:vertical;
+    }
+    .contact-form button {
+      background: var(--accent);
+      border:none;
+      color:#fff;
+      padding:.75rem 1rem;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .site-footer {
+      text-align:center;
+      padding:1.5rem 0;
+      font-size:.8rem;
+      margin-top:2rem;
+    }
+
+    @media (max-width: 900px){
+      .hero { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">Rakesh</h1>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button id="theme-toggle">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <section id="hero" class="hero">
+    <div class="hero-text">
+      <h2>Hi, I'm Rakesh</h2>
+      <p>Computer Science &amp; Engineering Student. Building web experiences with HTML, CSS, and JavaScript.</p>
+      <a href="#projects" class="btn">See My Work</a>
+    </div>
+    <img src="rakesh.jpg" alt="Portrait of Rakesh" loading="lazy" width="120" height="120" />
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <div class="bio">
+          <p>
+            I'm a BTech CSE student passionate about web development, clean design, and building useful tools, and consultant with strong passion for coding and solving real-world problems through technology.
+          </p>
+        </div>
+        <div class="education">
+          <h3>Education</h3>
+
+          <div class="edu-item">
+            <div class="edu-header">
+              <span class="degree">B.Tech in Computer Science &amp; Engineering</span>
+              <span class="year">2022 – 2026 (expected)</span>
+            </div>
+            <div class="edu-body">
+              <p class="institution">CMR Institute of Technology</p>
+              <p class="details">
+                Relevant coursework: Data Structures &amp; Algorithms, Web Development, Database Systems, Operating Systems. CGPA: 6.62 / 10.
+              </p>
+            </div>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-header">
+              <span class="degree">Diploma in Computer Science and Engineering</span>
+              <span class="year">2020 – 2023</span>
+            </div>
+            <div class="edu-body">
+              <p class="institution">Madhira Institute of Technology and Sciences</p>
+              <p class="details">
+                Stream: Computer Science and Engineering. Percentage: 74.6%.
+              </p>
+            </div>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-header">
+              <span class="degree">Secondary School (10th)</span>
+              <span class="year">2019 – 2020</span>
+            </div>
+            <div class="edu-body">
+              <p class="institution">ZPHS Thallasingaram</p>
+              <p class="details">
+                Board: State Board<br>
+                Percentage: 90%.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="projects-grid" id="projects-grid">
+        <div class="project-card">
+          <h3>Project One</h3>
+          <p>Short description of the project. Technologies used: HTML, CSS, JS.</p>
+          <a href="#" target="_blank">View</a>
+        </div>
+        <div class="project-card">
+          <h3>Project Two</h3>
+          <p>Another project description. Responsive design, API integration.</p>
+          <a href="#" target="_blank">View</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <h2>Skills</h2>
+
+      <h3>Languages</h3>
+      <ul class="skills-list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Java</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+      </ul>
+
+      <h3>Databases</h3>
+      <ul class="skills-list">
+        <li>SQL</li>
+      </ul>
+
+      <h3>Tools</h3>
+      <ul class="skills-list">
+        <li>Git</li>
+        <li>React (future)</li>
+      </ul>
+
+      <h3>Soft Skills</h3>
+      <ul class="skills-list">
+        <li>Communication</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>Reach out via:</p>
+          <ul>
+            <li>
+              <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16v16H4z" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="22,6 12,13 2,6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <a href="mailto:manchalarakesh949@gmail.com">manchalarakesh949@gmail.com</a>
+            </li>
+            <li>
+              <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.13 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.13-8.63A2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.12.81.35 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.23a2 2 0 0 1 2.11-.45c.74.33 1.53.56 2.34.68A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <a href="tel:+918143804686">+91 8143804686</a>
+            </li>
+            <li>
+              <svg class="icon-small" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12" rx="2"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+              <a href="https://www.linkedin.com/in/rakesh-manchala-329a61356" target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/rakesh-manchala-329a61356
+              </a>
+            </li>
+            <li>
+              <svg class="icon-small" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48 
+                  0-.24-.01-.87-.01-1.71-2.78.61-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 
+                  1 .07 1.53 1.03 1.53 1.03.9 1.54 2.36 1.1 2.94.84.09-.65.35-1.1.63-1.35-2.22-.25-4.55-1.11-4.55-4.95 
+                  0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.58 9.58 0 0 1 12 
+                  6.8c.85.004 1.7.11 2.5.32 1.9-1.3 2.74-1.03 2.74-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 
+                  1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85 0 1.33-.01 2.4-.01 2.72 
+                  0 .26.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/>
+              </svg>
+              <a href="https://github.com/MANCHALARAKESH" target="_blank" rel="noopener noreferrer">
+                https://github.com/MANCHALARAKESH
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="contact-form">
+          <h3>Send a Message</h3>
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" required/>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" required/>
+            </div>
+            <div class="form-group">
+              <label for="msg">Message</label>
+              <textarea id="msg" rows="4" required></textarea>
+            </div>
+            <button type="submit">Send</button>
+            <p id="status" class="status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Rakesh. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("status");
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      status.textContent = "Message sent! I'll get back to you soon.";
+    });
+  </script>
+</body>
+</html>
